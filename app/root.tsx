@@ -23,12 +23,26 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
+const themeScript = `
+(function(){
+  var c=document.cookie.match(/(?:^|; )theme=([^;]*)/);
+  var t=c?c[1]:'system';
+  function a(){
+    var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.classList.toggle('dark',d);
+    document.documentElement.style.colorScheme=d?'dark':'light';
+  }
+  a();
+  if(t==='system') window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',a);
+})()`;
+
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="de" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <Meta />
         <Links />
       </head>
