@@ -21,6 +21,7 @@ import {
   getFileUrl,
 } from "~/lib/db.server";
 import { Header } from "~/components/header";
+import { LatexText } from "~/components/latex-text";
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
   const { user, isAdmin } = await requireUser(request);
@@ -294,7 +295,7 @@ export default function TestPage() {
             {/* Frage */}
             {(test.questionText as string) && (
               <p className="text-gray-900 dark:text-white text-sm leading-relaxed whitespace-pre-wrap">
-                {test.questionText as string}
+                <LatexText content={test.questionText as string} />
               </p>
             )}
             {(test.questionImageUrl as string) && (

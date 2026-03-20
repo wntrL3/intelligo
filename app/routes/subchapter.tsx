@@ -24,6 +24,7 @@ import {
   getTestBySubchapter,
   getTestResult,
 } from "~/lib/db.server";
+import { LatexText } from "~/components/latex-text";
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
   const { user, isAdmin } = await requireUser(request);
@@ -253,7 +254,7 @@ function BlockItem({
             onClick={() => isAdmin && setEditing(true)}
             className={`text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap leading-relaxed ${isAdmin ? "cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.03] rounded-lg p-2 -m-2 transition-colors" : ""} ${!block.content && isAdmin ? "text-gray-400 italic" : ""}`}
           >
-            {block.content || (isAdmin ? "Klicke zum Bearbeiten..." : "")}
+            {block.content ? <LatexText content={block.content} /> : (isAdmin ? "Klicke zum Bearbeiten..." : "")}
           </div>
         ) : null}
 
